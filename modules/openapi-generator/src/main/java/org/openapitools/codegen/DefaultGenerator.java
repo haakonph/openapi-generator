@@ -17,6 +17,8 @@
 
 package org.openapitools.codegen;
 
+import org.openapitools.codegen.sourcemap.SourceMaps;
+
 import io.swagger.v3.core.util.Json;
 import io.swagger.v3.oas.models.*;
 import io.swagger.v3.oas.models.info.Contact;
@@ -97,6 +99,7 @@ public class DefaultGenerator implements Generator {
      */
     @Getter
     protected TemplateProcessor templateProcessor = null;
+    private SourceMaps sourceMaps;
 
     private List<TemplateDefinition> userDefinedTemplates = new ArrayList<>();
     private final String generatorCheck = "spring";
@@ -163,6 +166,16 @@ public class DefaultGenerator implements Generator {
             this.ignoreProcessor = new CodegenIgnoreProcessor(this.config.getOutputDir());
         }
 
+        sourceMaps = null;
+        if (config instanceof DefaultCodegen) {
+            DefaultCodegen codegen = (DefaultCodegen) config;
+            if (!dryRun && codegen.sourceOrigins != null) {
+                sourceMaps = new SourceMaps(codegen.sourceOrigins,
+                        file -> ignoreProcessor.allowsFile(file) && config.shouldOverwrite(file.getPath()));
+                ((TemplateManager) templateProcessor).setSourceMaps(sourceMaps);
+            }
+            codegen.sourceMaps = sourceMaps;
+        }
         return this;
     }
 
@@ -1408,13 +1421,19 @@ public class DefaultGenerator implements Generator {
             LOGGER.error(sb.toString());
         } else {
             // This exists here rather than in the method which generates supporting files to avoid accidentally adding files after this metadata.
-            if (generateSupportingFiles) {
+            if (generateSupportingFiles && sourceMaps == null) {
                 generateFilesMetadata(files);
             }
         }
 
         // post-process
         config.postProcess();
+        if (sourceMaps != null) {
+            files.addAll(sourceMaps.finish());
+            if (generateSupportingFiles) {
+                generateFilesMetadata(files);
+            }
+        }
 
         // reset GlobalSettings, so that the running thread can be reused for another generator-run
         GlobalSettings.reset();

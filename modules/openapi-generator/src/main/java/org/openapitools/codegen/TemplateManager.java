@@ -1,5 +1,7 @@
 package org.openapitools.codegen;
 
+import org.openapitools.codegen.sourcemap.SourceMaps;
+
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.api.TemplatePathLocator;
@@ -30,6 +32,12 @@ import java.util.regex.Pattern;
  * Manages the lookup, compilation, and writing of template files
  */
 public class TemplateManager implements TemplatingExecutor, TemplateProcessor {
+    private SourceMaps sourceMaps;
+
+    void setSourceMaps(SourceMaps sourceMaps) {
+        this.sourceMaps = sourceMaps;
+    }
+
     private final TemplateManagerOptions options;
     private final TemplatingEngineAdapter engineAdapter;
     private final TemplatePathLocator[] templateLoaders;
@@ -184,6 +192,15 @@ public class TemplateManager implements TemplatingExecutor, TemplateProcessor {
     public File write(Map<String, Object> data, String template, File target) throws IOException {
         if (this.engineAdapter.handlesFile(template)) {
             // Only pass files with valid endings through template engine
+            if (sourceMaps != null && !(options.isSkipOverwrite() && target.exists())) {
+                org.openapitools.codegen.sourcemap.SourceSpans trace = sourceMaps.trace();
+                String text = engineAdapter.compileTemplateWithTrace(this, data, template, trace);
+                File output = writeToFile(target.getPath(), text);
+                if (output != null) {
+                    sourceMaps.register(output, text, trace);
+                }
+                return output;
+            }
             String templateContent = this.engineAdapter.compileTemplate(this, data, template);
             return writeToFile(target.getPath(), templateContent);
         } else {

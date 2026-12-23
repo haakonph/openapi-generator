@@ -390,7 +390,13 @@ public class ScalaCaskServerCodegen extends AbstractScalaCodegen implements Code
 
         try {
             String outputFile = getOutputDir() + "/jvm/" + getResourceFolder() + "/openapi.json";
+            if (sourceOrigins != null && (sourceMaps == null || !shouldOverwrite(outputFile))) {
+                return;
+            }
             FileUtils.writeStringToFile(new File(outputFile), jsonOpenAPI, StandardCharsets.UTF_8);
+            if (sourceMaps != null) {
+                sourceMaps.serialized(new File(outputFile), jsonOpenAPI);
+            }
             LOGGER.info("wrote file to {}", outputFile);
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
