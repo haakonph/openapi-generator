@@ -747,9 +747,22 @@ public class N8nClientCodegen extends DefaultCodegen implements CodegenConfig {
         // bundle (apiInfo, n8nCredentialRefs, nodeClassName/nodeTypeName, every operation's
         // n8nOperationCredentialName) - see the constructor's comment on why these can't be
         // fixed-destination SupportingFiles.
-        String nodeRendered = compiler.compile(templateManager.getFullTemplateContents("node.mustache")).execute(objs);
+        org.openapitools.codegen.sourcemap.SourceSpans trace = sourceMaps == null ? null : sourceMaps.trace();
+        String nodeRendered;
+        if (trace == null) {
+            nodeRendered = compiler.compile(templateManager.getFullTemplateContents("node.mustache")).execute(objs);
+        } else {
+            org.openapitools.codegen.templating.MustacheEngineAdapter adapter =
+                    new org.openapitools.codegen.templating.MustacheEngineAdapter();
+            adapter.setCompiler(compiler);
+            try {
+                nodeRendered = adapter.compileTemplateWithTrace(templateManager, objs, "node.mustache", trace);
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
         String genericFunctionsRendered = compiler.compile(templateManager.getFullTemplateContents("genericFunctions.mustache")).execute(objs);
-        writeGeneratedFile("nodes" + File.separator + nodeClassName + File.separator + nodeClassName + ".node.ts", nodeRendered);
+        writeGeneratedFile("nodes" + File.separator + nodeClassName + File.separator + nodeClassName + ".node.ts", nodeRendered, trace);
         writeGeneratedFile("nodes" + File.separator + nodeClassName + File.separator + "GenericFunctions.ts", genericFunctionsRendered);
 
         return objs;
@@ -974,6 +987,11 @@ public class N8nClientCodegen extends DefaultCodegen implements CodegenConfig {
      *                     or {@code "nodes/Y/Y.node.ts"}
      */
     private void writeGeneratedFile(String relativePath, String content) {
+        writeGeneratedFile(relativePath, content, null);
+    }
+
+    private void writeGeneratedFile(String relativePath, String content,
+                                    org.openapitools.codegen.sourcemap.SourceSpans trace) {
         String fileName = Paths.get(relativePath).getFileName().toString();
         if (!shouldGenerateDynamicFile(fileName)) {
             return;
@@ -990,6 +1008,9 @@ public class N8nClientCodegen extends DefaultCodegen implements CodegenConfig {
         try {
             Files.createDirectories(file.getParent());
             Files.write(file, content.getBytes(StandardCharsets.UTF_8));
+            if (trace != null) {
+                sourceMaps.register(file.toFile(), content, trace);
+            }
         } catch (IOException e) {
             throw new UncheckedIOException("Failed to write generated file: " + relativePath, e);
         }
@@ -1029,6 +1050,12 @@ public class N8nClientCodegen extends DefaultCodegen implements CodegenConfig {
             return;
         }
 
+        if (sourceMaps != null) {
+            for (String relativePath : dynamicallyGeneratedFiles) {
+                sourceMaps.directFile(new File(outputFolder(), relativePath));
+            }
+            return;
+        }
         Path filesManifest = Paths.get(outputFolder(), ".openapi-generator", getFilesMetadataFilename());
         if (!Files.exists(filesManifest)) {
             // generateMetadata/generateSupportingFiles disabled, or dry-run (defensive - already

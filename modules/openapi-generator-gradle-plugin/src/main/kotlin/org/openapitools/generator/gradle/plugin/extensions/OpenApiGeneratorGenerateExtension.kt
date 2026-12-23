@@ -530,6 +530,9 @@ open class OpenApiGeneratorGenerateExtension(private val project: Project) {
      */
     val minimalUpdate = project.objects.property<Boolean>()
 
+    /** Write ECMA-426 maps for generated text files. */
+    val sourceMap = project.objects.property<Boolean>()
+
     /**
      * When `true`, recursively generates all models that the selected models depend on,
      * even if those dependent models were not explicitly listed for generation.

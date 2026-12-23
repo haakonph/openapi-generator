@@ -31,11 +31,11 @@ import java.util.regex.Pattern;
 
 /** Observe emitted fragments before Handlebars joins its nested buffers. */
 final class HandlebarsTrace implements TemplatingExecutor {
-    private static final Pattern TAG = Pattern.compile("\\{\\{\\{.*?}}}|\\{\\{.*?}}", Pattern.DOTALL);
+    private static final Pattern TAG = Pattern.compile("\\{\\{!--.*?--}}|\\{\\{\\{.*?}}}|\\{\\{.*?}}", Pattern.DOTALL);
     private static final Pattern FIELD = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_-]*");
     private final TemplatingExecutor delegate;
     private final StringBuilder fragments = new StringBuilder();
-    private final List<Runnable> events = new ArrayList<>();
+    private final List<java.util.function.BiConsumer<int[], String>> events = new ArrayList<>();
 
     HandlebarsTrace(TemplatingExecutor delegate) {
         this.delegate = delegate;
@@ -53,17 +53,23 @@ final class HandlebarsTrace implements TemplatingExecutor {
                 }
                 Object model = parent == null ? null : parent.model();
                 Object context = options.context.model();
-                events.add(() -> trace.expression(context, field.toString(), model, start, start + text.length()));
+                events.add((offsets, output) -> {
+                    int position = offsets[start];
+                    if (position >= 0 && output.startsWith(text, position)) {
+                        trace.expression(context, field.toString(), model, position, position + text.length());
+                    }
+                });
             }
             return new Handlebars.SafeString(text);
         });
     }
 
-    boolean publish(String original, String instrumented) {
-        if (!original.equals(instrumented) || !original.contentEquals(fragments)) {
+    boolean publish(String original, String instrumented) throws java.io.IOException {
+        if (!instrumented.contentEquals(fragments)) {
             return false;
         }
-        events.forEach(Runnable::run);
+        int[] offsets = org.openapitools.codegen.sourcemap.SourceMaps.whitespaceOffsets(instrumented, original);
+        events.forEach(event -> event.accept(offsets, original));
         return true;
     }
 

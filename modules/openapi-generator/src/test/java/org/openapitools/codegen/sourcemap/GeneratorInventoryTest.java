@@ -70,7 +70,7 @@ public class GeneratorInventoryTest {
         assertFalse(loaded.isEmpty());
 
         // Keep hundreds of full generation runs out of the normal unit test suite.
-        if (Boolean.getBoolean("sourceMap.inventory")) {
+        if (Boolean.getBoolean("sourceMap.inventory") || System.getProperty("sourceMap.samples") != null) {
             List<String> rows = new ArrayList<>();
             rows.add("generator\tlibrary\tengine\tfile types\toutside processor\tserialized spec in bundle\tfile hook\tfinal hook\tfixture");
             AssertionError failures = new AssertionError("Generator inventory failed");
@@ -96,10 +96,22 @@ public class GeneratorInventoryTest {
     }
 
     private String probe(String name, String variant) throws Exception {
-        Path output = Files.createTempDirectory("generator-inventory").toAbsolutePath().normalize();
+        String samples = System.getProperty("sourceMap.samples");
+        Path output;
+        if (samples == null) {
+            output = Files.createTempDirectory("generator-inventory").toAbsolutePath().normalize();
+        } else {
+            Path root = Path.of(samples).toAbsolutePath().normalize();
+            String key = name + "@" + (variant.isEmpty() ? "default" : variant);
+            output = root.resolve(key).normalize();
+            if (!root.equals(output.getParent())) {
+                throw new IllegalArgumentException("Invalid inventory directory " + key);
+            }
+            Files.createDirectory(output);
+        }
         try {
             CodegenConfigurator setup = new CodegenConfigurator().setGeneratorName(name)
-                    .setInputSpec(SPEC).setOutputDir(output.toString());
+                    .setInputSpec(SPEC).setSourceMap(samples != null).setOutputDir(output.toString());
             if (!variant.isEmpty()) {
                 setup.setLibrary(variant);
                 if ("kotlin".equals(name)) {
@@ -140,7 +152,9 @@ public class GeneratorInventoryTest {
                     String.join(",", outside), String.join(",", generator.serialized),
                     hook(config, "postProcessFile", File.class, String.class), hook(config, "postProcess"), SPEC);
         } finally {
-            FileUtils.deleteDirectory(output.toFile());
+            if (samples == null) {
+                FileUtils.deleteDirectory(output.toFile());
+            }
         }
     }
 

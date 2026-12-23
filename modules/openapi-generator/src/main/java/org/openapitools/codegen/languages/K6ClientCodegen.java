@@ -704,6 +704,9 @@ public class K6ClientCodegen extends DefaultCodegen implements CodegenConfig {
                         k6Checks.size() > 0 ? k6Checks : null,
                         dataExtract.orElse(null))
                 );
+                if (sourceOrigins != null) {
+                    sourceOrigins.copy(operation, requests.get(requests.size() - 1));
+                }
             }
 
             addOrUpdateRequestGroup(requestGroups, groupName, pathVariables.get(groupName), requests);

@@ -71,6 +71,15 @@ public final class SourceSpans implements Trace {
         SourceIndex output = new SourceIndex(Path.of("output"), text);
         for (Entry item : output.entries().values()) {
             Entry source = origins.index.get(item.pointer);
+            if (source == null && item.pointer.startsWith("/components/schemas/")) {
+                int separator = item.pointer.indexOf('/', "/components/schemas/".length());
+                if (separator > 0) {
+                    source = origins.index.definition(origins.index.get(item.pointer.substring(0, separator)));
+                    for (String token : item.pointer.substring(separator + 1).split("/", -1)) {
+                        source = origins.index.get(source, token.replace("~1", "/").replace("~0", "~"));
+                    }
+                }
+            }
             if (source == null) {
                 continue;
             }
