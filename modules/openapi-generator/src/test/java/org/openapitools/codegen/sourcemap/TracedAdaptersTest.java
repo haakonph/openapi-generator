@@ -17,6 +17,8 @@
 
 package org.openapitools.codegen.sourcemap;
 
+import org.openapitools.codegen.CodegenModel;
+import org.openapitools.codegen.CodegenProperty;
 import org.openapitools.codegen.api.TemplatingEngineAdapter;
 import org.openapitools.codegen.api.TemplatingExecutor;
 import org.openapitools.codegen.templating.HandlebarsEngineAdapter;
@@ -31,6 +33,38 @@ import java.util.Map;
 import static org.testng.Assert.assertEquals;
 
 public class TracedAdaptersTest {
+    @Test
+    public void nestedModelSectionPreservesOuterPropertyOwner() throws Exception {
+        List<CodegenModel> models = new ArrayList<>();
+        for (String name : List.of("Owner", "Pet")) {
+            CodegenModel model = new CodegenModel();
+            model.classname = name;
+            CodegenProperty field = new CodegenProperty();
+            field.name = "petId";
+            model.vars.add(field);
+            models.add(model);
+        }
+        TemplatingExecutor executor = new TemplatingExecutor() {
+            @Override
+            public String getFullTemplateContents(String name) {
+                return "{{#models}}{{#vars}}{{#models}}{{classname}}{{/models}}{{name}}{{/vars}}{{/models}}";
+            }
+
+            @Override
+            public Path getFullTemplatePath(String name) {
+                return Path.of(name);
+            }
+        };
+        List<Object> owners = new ArrayList<>();
+        new MustacheEngineAdapter().compileTemplateWithTrace(executor, Map.of("models", models), "test.mustache",
+                (context, key, owner, start, end) -> {
+                    if ("name".equals(key)) {
+                        owners.add(owner);
+                    }
+                });
+        assertEquals(owners, models);
+    }
+
     @Test
     public void trackUnmodifiedPartialAndEscaping() throws Exception {
         for (TemplatingEngineAdapter engine : List.of(new MustacheEngineAdapter(), new HandlebarsEngineAdapter())) {
