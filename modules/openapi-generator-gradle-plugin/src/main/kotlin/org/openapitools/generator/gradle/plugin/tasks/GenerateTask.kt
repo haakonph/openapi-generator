@@ -1003,6 +1003,23 @@ abstract class GenerateTask : DefaultTask() {
     @get:Input
     abstract val sourceMap: Property<Boolean>
 
+    // Map URLs depend on where the spec sits relative to generated files. Gradle's
+    // RELATIVE normalization of a single input file retains only its filename.
+    @get:Optional
+    @get:Input
+    val sourceMapPaths: List<String>?
+        get() {
+            if (!sourceMap.getOrElse(false)) return null
+            val output = outputDir.orNull?.asFile ?: return null
+            val sources = when {
+                !inputSpecFiles.isEmpty -> listOfNotNull(mergedFileOutputDir.orNull?.asFile) + inputSpecFiles.files
+                inputSpecRootDirectory.isPresent && !inputSpecRootDirectorySkipMerge.get() ->
+                    listOf(inputSpecRootDirectory.get().asFile)
+                else -> listOfNotNull(inputSpec.orNull?.asFile)
+            }
+            return sources.map { it.relativeToOrSelf(output).invariantSeparatorsPath }
+        }
+
     /**
      * When `true`, recursively generates all models that the selected models depend on,
      * even if those dependent models were not explicitly listed for generation.

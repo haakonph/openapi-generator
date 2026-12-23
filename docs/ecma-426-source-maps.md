@@ -40,3 +40,20 @@ The expected original name is `pet-id` on line 35 at column 8. Resolve the retur
 - Output paths and names can disclose project structure. Sources are relative and the generator omits `sourcesContent`. Review artifacts before distributing them.
 - Mustache traces resolver results that reach the writer. Buffered lambdas may discard origins. Handlebars executes an additional instrumented pass. Use side-effect-free helpers. Only verified fragments are published. Third-party engines can override `TemplatingEngineAdapter.compileTemplateWithTrace` and report half-open expression spans. Generators that copy data can use `sourceOrigins.copy`. Direct writers can register spans with `sourceMaps.register`.
 - After post-processing, only unchanged text or intact expressions with verified whitespace alignment are accepted. Go doc comment separators receive special handling. A formatter that changes other tokens causes the map to be withheld. Consumers should check generation warnings and should never substitute a map from a different build.
+
+## Reproduce coverage
+
+From the repository root with JDK 21 and Node 22 or newer, run the commands below. Use a fresh sample directory for each run.
+
+```sh
+work=$(mktemp -d)
+mkdir "$work/samples"
+./mvnw -B -ntp -pl modules/openapi-generator -am test \
+  -Dtest='SourceMapCoverageTest,SourceIndexTest,SourceOriginsTest,SourceMapsTest,TracedAdaptersTest' \
+  -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true \
+  -DsourceMap.samples="$work/samples"
+npm install --prefix "$work/reader" --ignore-scripts @jridgewell/trace-mapping@0.3.31
+NODE_PATH="$work/reader/node_modules" node bin/source-maps/verify.cjs "$work/samples"
+```
+
+The [expectations](../bin/source-maps/expected.tsv) list source tokens by output extension for each generator and explicit library variant. They were established from the two-model fixture and checked against its original line and column positions. The [verifier](../bin/source-maps/verify.cjs) checks the generated file, relative URL, mapped and unmapped lookups, and the complete list of configurations. New configurations require explicit expectations. Inspect the emitted code and source locations before changing the list. The fixture exercises 173 generators and 286 configurations. It cannot establish coverage of every OpenAPI construct or custom template.

@@ -144,7 +144,23 @@ public final class SourceOrigins {
 
     public void model(String name, Schema<?> schema, CodegenModel model) {
         Entry entry = modelEntry(name);
-        remember(model, entry == null ? origins.get(schema) : entry);
+        if (entry == null) {
+            entry = origins.get(schema);
+        }
+        remember(model, entry);
+        // Deduplication clones each property list independently. Bind the final copies by
+        // declaration before enum processing, even when fromProperty reused a cached object.
+        Entry properties = index.get(index.definition(entry), "properties");
+        if (properties != null) {
+            for (List<CodegenProperty> fields : List.of(model.vars, model.allVars, model.optionalVars,
+                    model.requiredVars, model.nonNullableVars, model.parentVars, model.readOnlyVars, model.readWriteVars)) {
+                for (CodegenProperty property : fields) {
+                    if (property.baseName != null) {
+                        remember(property, index.get(properties, property.baseName));
+                    }
+                }
+            }
+        }
     }
 
     public void operation(String path, String method, Object operation, CodegenOperation generated) {

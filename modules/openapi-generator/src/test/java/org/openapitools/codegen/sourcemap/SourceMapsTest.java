@@ -19,9 +19,12 @@ package org.openapitools.codegen.sourcemap;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.apache.commons.io.FileUtils;
+import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
+import org.openapitools.codegen.api.TemplatingExecutor;
 import org.openapitools.codegen.config.CodegenConfigurator;
 import org.openapitools.codegen.config.GlobalSettings;
+import org.openapitools.codegen.templating.MustacheEngineAdapter;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -30,7 +33,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static org.testng.Assert.*;
 
@@ -77,6 +82,55 @@ public class SourceMapsTest {
             assertTrue(map.path("names").toString().contains("pet-id"), generator);
             assertFalse(map.path("mappings").asText().isEmpty(), generator);
         }
+    }
+
+    @Test
+    public void traceCopiedParametersAndInlineEnumsInStockTemplates() throws IOException {
+        Files.writeString(spec, Files.readString(spec)
+                .replace("operationId: listPets", "operationId: listPets\n      parameters:\n"
+                        + "        - {name: page-size, in: query, schema: {type: integer}}")
+                .replace("        pet-id:", "        status: {type: string, enum: [active, disabled]}\n        pet-id:"));
+        for (String generator : List.of("java", "typescript-fetch")) {
+            ClientOptInput input = new CodegenConfigurator().setGeneratorName(generator).setSourceMap(true)
+                    .setInputSpec(spec.toString()).setOutputDir(temp.resolve(generator).toString()).toClientOptInput();
+            List<String> pointers = new ArrayList<>();
+            input.getConfig().setTemplatingEngine(new MustacheEngineAdapter() {
+                @Override
+                public String compileTemplateWithTrace(TemplatingExecutor executor, Map<String, Object> bundle,
+                                                       String template, Trace trace) throws IOException {
+                    String text = super.compileTemplateWithTrace(executor, bundle, template, trace);
+                    for (SourceSpans.Span span : ((SourceSpans) trace).spans) {
+                        String token = text.substring(span.start, span.end);
+                        if (token.equalsIgnoreCase("active") || token.equals("page-size") || token.equals("pageSize")) {
+                            pointers.add(token.toLowerCase(java.util.Locale.ROOT) + ":" + span.location.entry.pointer);
+                        }
+                    }
+                    return text;
+                }
+            });
+            new DefaultGenerator().opts(input).generate();
+            for (String token : List.of("page-size", "pagesize")) {
+                assertTrue(pointers.contains(token + ":/paths/~1pets/get/parameters/0/name"), generator + pointers);
+            }
+            for (String owner : List.of("Owner", "Pet")) {
+                assertTrue(pointers.contains("active:/components/schemas/" + owner + "/properties/status/enum/0"),
+                        generator + pointers);
+            }
+        }
+    }
+
+    @Test
+    public void serializedExamplesAndExtensionsDoNotSupplyIdentifierValues() throws IOException {
+        String text = "info:\n  x-example: {name: PrivateName, operationId: PrivateOperation}\n"
+                + "paths:\n  /pets:\n    get:\n      operationId: listPets\n"
+                + "      parameters: [{name: limit, in: query, example: {name: PrivateExample}}]\n";
+        SourceIndex index = new SourceIndex(spec, text);
+        SourceSpans trace = new SourceSpans(new SourceOrigins(index, new io.swagger.v3.oas.models.OpenAPI()));
+        trace.serialized(text, 0);
+        JsonNode names = MapEncoder.JSON.readTree(new MapEncoder().encode(model, text, trace.spans)).get("names");
+        assertTrue(names.toString().contains("listPets"));
+        assertTrue(names.toString().contains("limit"));
+        assertFalse(names.toString().contains("Private"));
     }
 
     @Test

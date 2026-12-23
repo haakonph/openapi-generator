@@ -1796,6 +1796,9 @@ public class TypeScriptFetchClientCodegen extends AbstractTypeScriptClientCodege
 
         public ExtendedCodegenParameter(CodegenParameter cp) {
             super();
+            if (sourceOrigins != null) {
+                sourceOrigins.copy(cp, this);
+            }
 
             this.isDeprecated = cp.isDeprecated;
             this.isFormParam = cp.isFormParam;
@@ -1964,6 +1967,9 @@ public class TypeScriptFetchClientCodegen extends AbstractTypeScriptClientCodege
 
         public ExtendedCodegenProperty(CodegenProperty cp) {
             super();
+            if (sourceOrigins != null) {
+                sourceOrigins.copy(cp, this);
+            }
 
             this.openApiType = cp.openApiType;
             this.baseName = cp.baseName;
@@ -2273,6 +2279,9 @@ public class TypeScriptFetchClientCodegen extends AbstractTypeScriptClientCodege
 
         public ExtendedCodegenModel(CodegenModel cm) {
             super();
+            if (sourceOrigins != null) {
+                sourceOrigins.copy(cm, this);
+            }
 
             this.parent = cm.parent;
             this.parentSchema = cm.parentSchema;
