@@ -17,6 +17,8 @@
 
 package org.openapitools.codegen;
 
+import org.openapitools.codegen.sourcemap.SourceMaps;
+
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.Ticker;
@@ -356,6 +358,7 @@ public class DefaultCodegen implements CodegenConfig {
 
     // make openapi available to all methods
     protected OpenAPI openAPI;
+    protected SourceMaps sourceMaps;
     protected org.openapitools.codegen.sourcemap.SourceOrigins sourceOrigins;
 
     // A cache to efficiently lookup a Schema instance based on the return value of `toModelName()`.
