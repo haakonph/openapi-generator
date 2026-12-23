@@ -5231,7 +5231,7 @@ public class DefaultCodegen implements CodegenConfig {
                 // add form parameters to the beginning of all parameter list
                 if (prependFormOrBodyParameters) {
                     for (CodegenParameter cp : formParams) {
-                        allParams.add(cp.copy());
+                        allParams.add(copyParameterWithOrigin(cp));
                     }
                 }
             } else {
@@ -5279,13 +5279,13 @@ public class DefaultCodegen implements CodegenConfig {
                 allParams.add(p);
 
                 if (param instanceof QueryParameter || "query".equalsIgnoreCase(param.getIn())) {
-                    queryParams.add(p.copy());
+                    queryParams.add(copyParameterWithOrigin(p));
                 } else if (param instanceof PathParameter || "path".equalsIgnoreCase(param.getIn())) {
-                    pathParams.add(p.copy());
+                    pathParams.add(copyParameterWithOrigin(p));
                 } else if (param instanceof HeaderParameter || "header".equalsIgnoreCase(param.getIn())) {
-                    headerParams.add(p.copy());
+                    headerParams.add(copyParameterWithOrigin(p));
                 } else if (param instanceof CookieParameter || "cookie".equalsIgnoreCase(param.getIn())) {
-                    cookieParams.add(p.copy());
+                    cookieParams.add(copyParameterWithOrigin(p));
                 } else {
                     LOGGER.warn("Unknown parameter type {} for {}", p.baseType, p.baseName);
                 }
@@ -5301,7 +5301,7 @@ public class DefaultCodegen implements CodegenConfig {
                         cp.paramName = generateNextName(cp.paramName);
                     }
                 }
-                allParams.add(cp.copy());
+                allParams.add(copyParameterWithOrigin(cp));
             }
 
             for (CodegenParameter cp : bodyParams) {
@@ -5310,25 +5310,25 @@ public class DefaultCodegen implements CodegenConfig {
                         cp.paramName = generateNextName(cp.paramName);
                     }
                 }
-                allParams.add(cp.copy());
+                allParams.add(copyParameterWithOrigin(cp));
             }
         }
 
         // create optional, required parameters
         for (CodegenParameter cp : allParams) {
             if (cp.required) { //required parameters
-                requiredParams.add(cp.copy());
+                requiredParams.add(copyParameterWithOrigin(cp));
             } else { // optional parameters
-                optionalParams.add(cp.copy());
+                optionalParams.add(copyParameterWithOrigin(cp));
                 op.hasOptionalParams = true;
             }
 
             if (cp.requiredAndNotNullable()) {
-                requiredAndNotNullableParams.add(cp.copy());
+                requiredAndNotNullableParams.add(copyParameterWithOrigin(cp));
             }
 
             if (!cp.isNullable) {
-                notNullableParams.add(cp.copy());
+                notNullableParams.add(copyParameterWithOrigin(cp));
             }
         }
 
@@ -5363,6 +5363,14 @@ public class DefaultCodegen implements CodegenConfig {
         op.nickname = op.operationId;
 
         return op;
+    }
+
+    private CodegenParameter copyParameterWithOrigin(CodegenParameter parameter) {
+        CodegenParameter copy = parameter.copy();
+        if (sourceOrigins != null) {
+            sourceOrigins.copy(parameter, copy);
+        }
+        return copy;
     }
 
     /**
