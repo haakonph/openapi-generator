@@ -1,0 +1,38 @@
+name: ECMA-426 source maps
+
+on:
+  pull_request:
+    paths:
+      - 'modules/openapi-generator*/**'
+      - 'bin/source-maps/**'
+      - '.github/workflows/ecma-426.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Generate all registered generators and library variants
+        run: |
+          mkdir "$RUNNER_TEMP/samples"
+          ./mvnw -B -ntp -pl modules/openapi-generator -am test \
+            -Dtest='GeneratorInventoryTest,SourceIndexTest,SourceOriginsTest,SourceMapsTest,TracedAdaptersTest,RenderingProbeTest' \
+            -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true \
+            -DsourceMap.samples="$RUNNER_TEMP/samples"
+      - name: Query the generated maps with an independent reader
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts @jridgewell/trace-mapping@0.3.31
+          NODE_PATH="$RUNNER_TEMP/reader/node_modules" node bin/source-maps/verify.cjs "$RUNNER_TEMP/samples"

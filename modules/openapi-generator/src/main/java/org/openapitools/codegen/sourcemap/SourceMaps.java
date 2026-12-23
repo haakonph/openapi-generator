@@ -78,8 +78,15 @@ public final class SourceMaps {
         register(target, text, trace);
     }
 
+    private final List<File> directFiles = new ArrayList<>();
+
+    public void directFile(File file) {
+        directFiles.add(file);
+    }
+
     public List<File> finish() {
-        List<File> result = new ArrayList<>();
+        List<File> result = new ArrayList<>(directFiles);
+        directFiles.clear();
         pending.forEach((file, candidate) -> {
             Path map = file.resolveSibling(file.getFileName() + ".map");
             if (!allowed.test(map.toFile()) || Files.isSymbolicLink(map) || pending.containsKey(map)) {
@@ -108,7 +115,12 @@ public final class SourceMaps {
                 }
                 String actual = Files.readString(file);
                 if (!candidate.text.equals(actual)) {
-                    spans = alignWhitespace(candidate.text, actual, spans);
+                    // gofmt inserts blank comment separators between paragraphs in Go doc comments.
+                    String comparable = file.toString().endsWith(".go")
+                            ? actual.replaceAll("(?m)^//(?=\\r?$)", "  ") : actual;
+                    String original = file.toString().endsWith(".go")
+                            ? candidate.text.replaceAll("(?m)^//(?=\\r?$)", "  ") : candidate.text;
+                    spans = alignWhitespace(original, comparable, spans);
                 }
                 byte[] bytes = new MapEncoder().encode(file, actual, spans);
                 if (!owned || !Arrays.equals(bytes, Files.readAllBytes(map))) {
@@ -142,6 +154,19 @@ public final class SourceMaps {
 
     // Only rebase intact expressions if every non-whitespace code unit is preserved in order.
     static List<Span> alignWhitespace(String original, String actual, List<Span> spans) throws IOException {
+        int[] positions = whitespaceOffsets(original, actual);
+        List<Span> result = new ArrayList<>();
+        for (Span span : spans) {
+            int start = positions[span.start];
+            int length = span.end - span.start;
+            if (start >= 0 && actual.regionMatches(start, original, span.start, length)) {
+                result.add(new Span(start, start + length, span.location));
+            }
+        }
+        return result;
+    }
+
+    public static int[] whitespaceOffsets(String original, String actual) throws IOException {
         int[] positions = new int[original.length()];
         int j = 0;
         for (int i = 0; i < original.length(); i++) {
@@ -160,14 +185,6 @@ public final class SourceMaps {
         if (!actual.substring(j).isBlank()) {
             throw new IOException("Formatter added tokens");
         }
-        List<Span> result = new ArrayList<>();
-        for (Span span : spans) {
-            int start = positions[span.start];
-            int length = span.end - span.start;
-            if (start >= 0 && actual.regionMatches(start, original, span.start, length)) {
-                result.add(new Span(start, start + length, span.location));
-            }
-        }
-        return result;
+        return positions;
     }
 }

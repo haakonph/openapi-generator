@@ -129,6 +129,12 @@ public class PlantumlDocumentationCodegen extends DefaultCodegen implements Code
                 .collect(Collectors.toList());
         entity.put("fields", fields);
 
+        if (sourceOrigins != null) {
+            sourceOrigins.bindName(entity, codegenModel, codegenModel);
+            for (int i = 0; i < fields.size(); i++) {
+                sourceOrigins.bindName(fields.get(i), properties.get(i), codegenModel);
+            }
+        }
         return entity;
     }
 
