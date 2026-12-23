@@ -37,6 +37,7 @@ import java.util.Set;
 
 /** Associations belong to a single generator invocation, never to serialized model data. */
 public final class SourceOrigins {
+    private final Map<Object, Location> customNames = new IdentityHashMap<>();
     private final Map<Object, Entry> origins = new IdentityHashMap<>();
     public final SourceIndex index;
 
@@ -185,7 +186,14 @@ public final class SourceOrigins {
             "className", "nameInCamelCase", "nameInPascalCase", "nameInSnakeCase", "getter", "setter",
             "nameInLowerCase", "nameInUpperCase", "classFilename");
 
+    public void bindName(Object target, Object context, CodegenModel owner) {
+        customNames.put(target, resolve(context, "name", owner));
+    }
+
     public Location resolve(Object context, String field, CodegenModel owner) {
+        if ("name".equals(field) && customNames.containsKey(context)) {
+            return customNames.get(context);
+        }
         Entry entry = origins.get(context);
         if (context instanceof CodegenModel) {
             CodegenModel model = (CodegenModel) context;
@@ -208,6 +216,9 @@ public final class SourceOrigins {
                     entry = local;
                 }
             }
+        }
+        if (entry != null && "operationId".equals(field) && !(context instanceof CodegenOperation)) {
+            return location(index.get(entry, "operationId"), false);
         }
         if (context instanceof CodegenOperation) {
             CodegenOperation operation = (CodegenOperation) context;
