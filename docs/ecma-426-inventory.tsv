@@ -1,0 +1,287 @@
+generator	library	engine	file types	outside processor	serialized spec in bundle	file hook	final hook	fixture
+ada	default	mustache	.adb,.ads,.gpr		openapi-json	AbstractAdaCodegen	-	src/test/resources/sourcemap/pets.yaml
+ada-server	default	mustache	.adb,.ads,.gpr,.json,.md,.properties		openapi-json	AbstractAdaCodegen	-	src/test/resources/sourcemap/pets.yaml
+android	default	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sh,.xml,gradlew			-	-	src/test/resources/sourcemap/pets.yaml
+android	httpclient	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sh,.xml,gradlew			-	-	src/test/resources/sourcemap/pets.yaml
+android	volley	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sh,.xml,gradlew			-	-	src/test/resources/sourcemap/pets.yaml
+apache2	default	mustache	.conf			-	-	src/test/resources/sourcemap/pets.yaml
+apex	default	mustache	.cls,.json,.md,.xml			-	-	src/test/resources/sourcemap/pets.yaml
+asciidoc	default	mustache	.adoc			-	-	src/test/resources/sourcemap/pets.yaml
+aspnet-fastendpoints	default	mustache	.cs,.csproj,.gitignore,.json,.md,.sln			AbstractCSharpCodegen	-	src/test/resources/sourcemap/pets.yaml
+aspnetcore	default	mustache	.bat,.cs,.csproj,.gitignore,.html,.json,.md,.sh,.sln,Dockerfile		openapi-json	AbstractCSharpCodegen	-	src/test/resources/sourcemap/pets.yaml
+avro-schema	default	mustache	.avsc			AvroSchemaCodegen	-	src/test/resources/sourcemap/pets.yaml
+bash	default	mustache	.bash-completion,.md,.sh,Dockerfile			-	-	src/test/resources/sourcemap/pets.yaml
+c	default	mustache	.c,.cfg,.cmake,.h,.in,.licence,.md,.txt			CLibcurlClientCodegen	CLibcurlClientCodegen	src/test/resources/sourcemap/pets.yaml
+clojure	default	mustache	.clj,.gitignore,.sh			-	-	src/test/resources/sourcemap/pets.yaml
+cpp-boost-beast-client	default	mustache	.cpp,.h,.md,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-boost-beast-server	default	mustache	.cpp,.h,.md,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-httplib-server	default	mustache	.cpp,.h,.md,.txt,LICENSE			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-oatpp-client	default	mustache	.cpp,.hpp,.md,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-oatpp-server	default	mustache	.cpp,.hpp,.md,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-pistache-server	default	mustache	.cpp,.h,.md,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-qt-client	default	mustache	.cpp,.h,.in,.md,.pri,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-qt-qhttpengine-server	default	mustache	.MD,.cpp,.h,.txt,Dockerfile,Makefile			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-restbed-server	default	mustache	.cmake,.cpp,.gitignore,.h,.md,.sh,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-restbed-server-deprecated	default	mustache	.cpp,.gitignore,.h,.md,.sh			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-restsdk	default	mustache	.cpp,.gitignore,.h,.in,.md,.sh,.txt			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-tiny	default	mustache	.cert,.cpp,.h,.ini,.md,.py			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-tizen	default	mustache	.cpp,.h,.md,.sh,Doxyfile			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+cpp-ue4	default	mustache	.cpp,.cs,.h			AbstractCppCodegen	-	src/test/resources/sourcemap/pets.yaml
+crystal	default	mustache	.cr,.gitignore,.md,.sh,.yml			CrystalClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+csharp	default	mustache	.cs,.csproj,.gitignore,.md,.ps1,.sh,.sln,.yaml,.yml		openapi-yaml	AbstractCSharpCodegen	CSharpClientCodegen	src/test/resources/sourcemap/pets.yaml
+csharp	generichost	mustache	.cs,.csproj,.gitignore,.md,.ps1,.sh,.sln,.yaml,.yml		openapi-yaml	AbstractCSharpCodegen	CSharpClientCodegen	src/test/resources/sourcemap/pets.yaml
+csharp	httpclient	mustache	.cs,.csproj,.gitignore,.md,.sh,.sln,.yaml,.yml		openapi-yaml	AbstractCSharpCodegen	CSharpClientCodegen	src/test/resources/sourcemap/pets.yaml
+csharp	restsharp	mustache	.cs,.csproj,.gitignore,.md,.sh,.sln,.yaml,.yml		openapi-yaml	AbstractCSharpCodegen	CSharpClientCodegen	src/test/resources/sourcemap/pets.yaml
+csharp	unityWebRequest	mustache	.asmdef,.cs,.gitignore,.md,.sh,.yaml		openapi-yaml	AbstractCSharpCodegen	CSharpClientCodegen	src/test/resources/sourcemap/pets.yaml
+csharp-functions	default	mustache	.bat,.cs,.csproj,.gitignore,.json,.md,.sh,.sln		openapi-json	AbstractCSharpCodegen	-	src/test/resources/sourcemap/pets.yaml
+cwiki	default	mustache	.txt			-	-	src/test/resources/sourcemap/pets.yaml
+dart	default	mustache	.dart,.gitignore,.md,.sh,.yaml,.yml			AbstractDartCodegen	-	src/test/resources/sourcemap/pets.yaml
+dart-dio	default	mustache	.dart,.gitignore,.md,.yaml			AbstractDartCodegen	-	src/test/resources/sourcemap/pets.yaml
+dart-dio	built_value	mustache	.dart,.gitignore,.md,.yaml			AbstractDartCodegen	-	src/test/resources/sourcemap/pets.yaml
+dart-dio	freezed	mustache	.dart,.gitignore,.md,.yaml			AbstractDartCodegen	-	src/test/resources/sourcemap/pets.yaml
+dart-dio	json_serializable	mustache	.dart,.gitignore,.md,.yaml			AbstractDartCodegen	-	src/test/resources/sourcemap/pets.yaml
+dynamic-html	default	mustache	.css,.html,.js,.json,.png			-	-	src/test/resources/sourcemap/pets.yaml
+eiffel	default	mustache	.e,.ecf,.md,.yml			-	-	src/test/resources/sourcemap/pets.yaml
+elixir	default	mustache	.ex,.exs,.gitignore,.md			-	-	src/test/resources/sourcemap/pets.yaml
+elixir	req	mustache	.ex,.exs,.gitignore,.md			-	-	src/test/resources/sourcemap/pets.yaml
+elixir	tesla	mustache	.ex,.exs,.gitignore,.md			-	-	src/test/resources/sourcemap/pets.yaml
+elm	default	mustache	.elm,.gitignore,.json,.md			-	-	src/test/resources/sourcemap/pets.yaml
+erlang-client	default	mustache	.config,.erl,.md,.src			-	-	src/test/resources/sourcemap/pets.yaml
+erlang-proper	default	mustache	.config,.erl,.hrl,.md,.src			-	-	src/test/resources/sourcemap/pets.yaml
+erlang-server	default	mustache	.config,.erl,.json,.md,.src		openapi-json	-	-	src/test/resources/sourcemap/pets.yaml
+erlang-server-deprecated	default	mustache	.config,.erl,.json,.md,.src		openapi-json	-	-	src/test/resources/sourcemap/pets.yaml
+fsharp-functions	default	mustache	.bat,.fs,.fsproj,.gitignore,.json,.sh			AbstractFSharpCodegen	-	src/test/resources/sourcemap/pets.yaml
+fsharp-giraffe-server	default	mustache	.bat,.fs,.fsproj,.gitignore,.md,.sh		openapi-json,openapi-yaml	AbstractFSharpCodegen	FsharpGiraffeServerCodegen	src/test/resources/sourcemap/pets.yaml
+gdscript	default	handlebars	.gd,.md			-	-	src/test/resources/sourcemap/pets.yaml
+go	default	mustache	.gitignore,.go,.md,.mod,.sh,.sum,.yaml,.yml		openapi-yaml	AbstractGoCodegen	-	src/test/resources/sourcemap/pets.yaml
+go-echo-server	default	mustache	.go,.md,.mod,.yaml,Dockerfile		openapi-yaml	AbstractGoCodegen	-	src/test/resources/sourcemap/pets.yaml
+go-gin-server	default	mustache	.go,.md,.mod,.yaml,Dockerfile		openapi-yaml	AbstractGoCodegen	-	src/test/resources/sourcemap/pets.yaml
+go-server	default	mustache	.go,.md,.mod,.yaml,Dockerfile		openapi-yaml	AbstractGoCodegen	-	src/test/resources/sourcemap/pets.yaml
+graphql-nodejs-express-server	default	mustache	.gitignore,.graphql,.js,.json,.md			-	-	src/test/resources/sourcemap/pets.yaml
+graphql-schema	default	mustache	.graphql			-	-	src/test/resources/sourcemap/pets.yaml
+groovy	default	mustache	.gradle,.groovy,.md			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+haskell	default	mustache	.cabal,.hs,.md,.yaml			HaskellServantCodegen	-	src/test/resources/sourcemap/pets.yaml
+haskell-http-client	default	mustache	.cabal,.gitignore,.hs,.md,.sh,.yaml,.yml		openapi-yaml	HaskellHttpClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+haskell-yesod	default	mustache	.el,.gitignore,.gitkeep,.hs,.md,.yaml,.yesodroutes,.yml			HaskellYesodServerCodegen	-	src/test/resources/sourcemap/pets.yaml
+html	default	mustache	.html			-	-	src/test/resources/sourcemap/pets.yaml
+html2	default	mustache	.html			-	-	src/test/resources/sourcemap/pets.yaml
+java	default	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	apache-httpclient	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	feign	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	feign-hc5	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	google-api-client	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	jersey2	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	jersey3	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	microprofile	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	native	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	okhttp	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	okhttp-gson	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	rest-assured	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	restclient	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	resteasy	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	resttemplate	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	retrofit2	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	vertx	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java	webclient	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-camel	default	mustache	.java,.md,.properties,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-camel	spring-boot	mustache	.java,.md,.properties,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-camel	spring-cloud	mustache	.java		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-camel	spring-http-interface	mustache	.java		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-dubbo	default	mustache	.java,.md,.openapi-generator-ignore,.xml,.yml	.openapi-generator-ignore	openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-helidon-client	default	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-helidon-client	mp	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-helidon-client	se	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-helidon-server	default	mustache	.java,.md,.properties,.xml,.yaml,.yml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-helidon-server	mp	mustache	.java,.md,.properties,.xml,.yml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-helidon-server	se	mustache	.java,.md,.properties,.xml,.yaml,.yml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-inflector	default	mustache	.java,.md,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-micronaut-client	default	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.xml,.yml,gradlew,mvnw			AbstractJavaCodegen	JavaMicronautAbstractCodegen	src/test/resources/sourcemap/pets.yaml
+java-micronaut-server	default	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.xml,.yml,gradlew,mvnw			AbstractJavaCodegen	JavaMicronautAbstractCodegen	src/test/resources/sourcemap/pets.yaml
+java-microprofile	default	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	apache-httpclient	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	feign	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	feign-hc5	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	google-api-client	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	jersey2	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	jersey3	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	microprofile	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	native	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	okhttp	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	okhttp-gson	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	rest-assured	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	restclient	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	resteasy	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	resttemplate	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	retrofit2	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	vertx	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-microprofile	webclient	mustache	.bat,.gitignore,.gradle,.jar,.java,.md,.properties,.sbt,.sh,.xml,.yaml,.yml,gradlew		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-msf4j	default	mustache	.java,.md,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-msf4j	jersey2	mustache	.java,.md,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-pkmst	default	mustache	.conf,.feature,.java,.md,.properties,.scala,.xml,.yml,Dockerfile			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-play-framework	default	mustache	.conf,.java,.json,.properties,.sbt,.xml,LICENSE,README,routes		openapi-json	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-undertow-server	default	mustache	.HandlerProvider,.crt,.java,.json,.md,.xml		openapi-json	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-vertx	default	mustache	.java,.json,.md,.properties,.xml		openapi-json	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-vertx-web	default	mustache	.java,.md,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+java-wiremock	default	mustache	.java,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+javascript	default	mustache	.babelrc,.gitignore,.js,.json,.md,.opts,.sh,.yml			JavascriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+javascript	apollo	mustache	.babelrc,.gitignore,.js,.json,.md,.opts,.sh,.yml			JavascriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+javascript	javascript	mustache	.babelrc,.gitignore,.js,.json,.md,.opts,.sh,.yml			JavascriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+javascript-apollo-deprecated	default	mustache	.babelrc,.gitignore,.js,.json,.md,.opts,.sh,.yml			JavascriptApolloClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+javascript-closure-angular	default	mustache	.js			-	-	src/test/resources/sourcemap/pets.yaml
+javascript-flowtyped	default	mustache	.babelrc,.flowconfig,.gitignore,.js,.json,.md			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf	default	mustache	.java,.openapi-generator-ignore,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-cdi	default	mustache	.java,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-cdi	<default>	mustache	.java,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-cdi	helidon	mustache	.java,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-cdi	kumuluzee	mustache	.java,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-cdi	openliberty	mustache	.java,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-cdi	quarkus	mustache	.java,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-cdi	thorntail	mustache	.java,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-client	default	mustache	.java,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-cxf-extended	default	mustache	.java,.openapi-generator-ignore,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-jersey	default	mustache	.java,.md,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-jersey	jersey2	mustache	.java,.md,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-jersey	jersey3	mustache	.java,.md,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-resteasy	default	mustache	.gradle,.java,.md,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-resteasy-eap	default	mustache	.gradle,.java,.md,.xml			AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-spec	default	mustache	.java,.md,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-spec	<default>	mustache	.java,.md,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-spec	helidon	mustache	.java,.md,.properties,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-spec	kumuluzee	mustache	.java,.md,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-spec	openliberty	mustache	.MF,.java,.md,.properties,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-spec	quarkus	mustache	.dockerignore,.java,.jvm,.md,.native,.properties,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jaxrs-spec	thorntail	mustache	.java,.md,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+jetbrains-http-client	default	mustache	.http,.json,.md			-	JetbrainsHttpClientClientCodegen	src/test/resources/sourcemap/pets.yaml
+jmeter	default	mustache	.csv,.jmx			-	-	src/test/resources/sourcemap/pets.yaml
+julia-client	default	mustache	.jl,.md,.toml			-	-	src/test/resources/sourcemap/pets.yaml
+julia-server	default	mustache	.jl,.md,.toml			-	-	src/test/resources/sourcemap/pets.yaml
+k6	default	mustache	.js,.md			-	-	src/test/resources/sourcemap/pets.yaml
+kotlin	default	mustache	.bat,.gradle,.jar,.kt,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-ktor	mustache	.bat,.gradle,.jar,.kt,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-microprofile	mustache	.bat,.gradle,.jar,.kt,.md,.properties,.xml,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-okhttp4	mustache	.bat,.gradle,.jar,.kt,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-retrofit2	mustache	.bat,.gradle,.jar,.kt,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-spring-restclient	mustache	.bat,.gradle,.jar,.kt,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-spring-webclient	mustache	.bat,.gradle,.jar,.kt,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-vertx	mustache	.bat,.gradle,.jar,.kt,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	jvm-volley	mustache	.bat,.gradle,.jar,.kt,.md,.properties,.xml,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin	multiplatform	mustache	.bat,.jar,.kt,.kts,.md,.properties,gradlew			AbstractKotlinCodegen	KotlinClientCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin-misk	default	mustache	.kt,.kts,.md			AbstractKotlinCodegen	-	src/test/resources/sourcemap/pets.yaml
+kotlin-server	default	mustache	.conf,.gradle,.kt,.kts,.md,.properties,.xml,Dockerfile			AbstractKotlinCodegen	KotlinServerCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin-server	javalin5	mustache	.gradle,.kt,.kts,.md,.properties			AbstractKotlinCodegen	KotlinServerCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin-server	javalin6	mustache	.gradle,.kt,.kts,.md,.properties			AbstractKotlinCodegen	KotlinServerCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin-server	jaxrs-spec	mustache	.gradle,.kt,.md,.properties			AbstractKotlinCodegen	KotlinServerCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin-server	ktor	mustache	.conf,.gradle,.kt,.kts,.md,.properties,.xml,Dockerfile			AbstractKotlinCodegen	KotlinServerCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin-server	ktor2	mustache	.conf,.gradle,.kt,.kts,.md,.properties,.xml,Dockerfile			AbstractKotlinCodegen	KotlinServerCodegen	src/test/resources/sourcemap/pets.yaml
+kotlin-spring	default	mustache	.bat,.gradle,.jar,.kt,.kts,.md,.properties,.xml,.yaml,gradlew		openapi-yaml	AbstractKotlinCodegen	-	src/test/resources/sourcemap/pets.yaml
+kotlin-spring	spring-boot	mustache	.bat,.gradle,.jar,.kt,.kts,.md,.properties,.xml,.yaml,gradlew		openapi-yaml	AbstractKotlinCodegen	-	src/test/resources/sourcemap/pets.yaml
+kotlin-spring	spring-cloud	mustache	.bat,.gradle,.jar,.kt,.kts,.md,.properties,.xml,gradlew		openapi-yaml	AbstractKotlinCodegen	-	src/test/resources/sourcemap/pets.yaml
+kotlin-spring	spring-declarative-http-interface	mustache	.bat,.gradle,.jar,.kt,.kts,.md,.properties,.xml,gradlew		openapi-yaml	AbstractKotlinCodegen	-	src/test/resources/sourcemap/pets.yaml
+kotlin-vertx	default	mustache	.kt,.md,.xml			AbstractKotlinCodegen	-	src/test/resources/sourcemap/pets.yaml
+kotlin-wiremock	default	mustache	.bat,.gitignore,.jar,.kt,.kts,.properties,.toml,gradlew			AbstractKotlinCodegen	KotlinWiremockServerCodegen	src/test/resources/sourcemap/pets.yaml
+ktorm-schema	default	mustache	.gradle,.kt,.md,.sql			AbstractKotlinCodegen	-	src/test/resources/sourcemap/pets.yaml
+lua	default	mustache	.gitignore,.lua,.rockspec,.sh			-	LuaClientCodegen	src/test/resources/sourcemap/pets.yaml
+markdown	default	mustache	.md			-	-	src/test/resources/sourcemap/pets.yaml
+mysql-schema	default	mustache	.md,.sql			-	-	src/test/resources/sourcemap/pets.yaml
+n4js	default	mustache	.md,.n4js,.n4jsd			-	-	src/test/resources/sourcemap/pets.yaml
+n8n	default	mustache	.json,.md,.ts	nodes/N8nNodesSourceMapProbeApi/GenericFunctions.ts,nodes/N8nNodesSourceMapProbeApi/N8nNodesSourceMapProbeApi.node.ts		-	N8nClientCodegen	src/test/resources/sourcemap/pets.yaml
+nim	default	mustache	.md,.nim			-	-	src/test/resources/sourcemap/pets.yaml
+nodejs-express-server	default	mustache	.js,.json,.md,.yaml		openapi-yaml	NodeJSExpressServerCodegen	-	src/test/resources/sourcemap/pets.yaml
+objc	default	mustache	.gitignore,.h,.m,.md,.podspec,.sh			-	-	src/test/resources/sourcemap/pets.yaml
+ocaml	default	mustache	.md,.ml,.mli,.ocamlformat,.opam,dune,dune-project			OCamlClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+openapi	default	mustache	.json,.md	openapi.json		-	-	src/test/resources/sourcemap/pets.yaml
+openapi-yaml	default	mustache	.md,.yaml		openapi-yaml	-	-	src/test/resources/sourcemap/pets.yaml
+perl	default	mustache	.gitignore,.md,.pm,.sh,.t,.yml,autodoc,cpanfile			PerlClientCodegen	PerlClientCodegen	src/test/resources/sourcemap/pets.yaml
+php	default	mustache	.dist,.gitignore,.json,.md,.php,.sh,.yml			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php	guzzle	mustache	.dist,.gitignore,.json,.md,.php,.sh,.yml			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php	psr-18	mustache	.dist,.gitignore,.json,.md,.php,.sh,.yml			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-dt	default	mustache	.gitignore,.json,.md,.php			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-flight	default	mustache	.dist,.gitignore,.json,.md,.php			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-laravel	default	mustache	.dist,.gitignore,.json,.md,.php			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-lumen	default	mustache	.editorconfig,.example,.gitignore,.gitkeep,.htaccess,.json,.md,.php,.xml,.yml,artisan			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-mezzio-ph	default	mustache	.gitignore,.json,.md,.php,.yml			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-nextgen	default	mustache	.dist,.gitignore,.json,.md,.php,.sh,.yml			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-slim4	default	mustache	.dist,.gitignore,.htaccess,.json,.md,.php,.yml			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+php-symfony	default	mustache	.dist,.gitignore,.json,.md,.php,.sh,.yaml,.yml			AbstractPhpCodegen	-	src/test/resources/sourcemap/pets.yaml
+plantuml	default	mustache	.plantuml			-	-	src/test/resources/sourcemap/pets.yaml
+postgresql-schema	default	mustache	.md,.sql			-	-	src/test/resources/sourcemap/pets.yaml
+postman-collection	default	mustache	.json			-	-	src/test/resources/sourcemap/pets.yaml
+powershell	default	mustache	.cs,.md,.ps1,.psm1,.txt,.yml			PowerShellClientCodegen	PowerShellClientCodegen	src/test/resources/sourcemap/pets.yaml
+protobuf-schema	default	mustache	.md,.proto			-	-	src/test/resources/sourcemap/pets.yaml
+python	default	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python	asyncio	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python	httpx	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python	httpx2	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python	urllib3	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python-aiohttp	default	mustache	.gitignore,.ini,.md,.py,.txt,.yaml		openapi-json,openapi-yaml	AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python-blueplanet	default	mustache	.dockerignore,.gitignore,.ini,.json,.md,.py,.tosca,.txt,.yaml,.yml,Dockerfile,Makefile		openapi-json,openapi-yaml	AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python-fastapi	default	mustache	.cfg,.flake8,.gitignore,.md,.py,.toml,.txt,.yaml,Dockerfile		openapi-yaml	AbstractPythonCodegen	PythonFastAPIServerCodegen	src/test/resources/sourcemap/pets.yaml
+python-flask	default	mustache	.dockerignore,.gitignore,.ini,.md,.py,.sh,.txt,.yaml,.yml,Dockerfile		openapi-json,openapi-yaml	AbstractPythonCodegen	-	src/test/resources/sourcemap/pets.yaml
+python-pydantic-v1	default	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonPydanticV1Codegen	-	src/test/resources/sourcemap/pets.yaml
+python-pydantic-v1	asyncio	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonPydanticV1Codegen	-	src/test/resources/sourcemap/pets.yaml
+python-pydantic-v1	urllib3	mustache	.cfg,.gitignore,.ini,.md,.py,.sh,.toml,.txt,.typed,.yml			AbstractPythonPydanticV1Codegen	-	src/test/resources/sourcemap/pets.yaml
+r	default	mustache	.R,.Rbuildignore,.gitignore,.lintr,.md,.sh,.yaml,.yml,DESCRIPTION,NAMESPACE			-	RClientCodegen	src/test/resources/sourcemap/pets.yaml
+r	httr	mustache	.R,.Rbuildignore,.gitignore,.lintr,.md,.sh,.yaml,.yml,DESCRIPTION,NAMESPACE			-	RClientCodegen	src/test/resources/sourcemap/pets.yaml
+r	httr2	mustache	.R,.Rbuildignore,.gitignore,.lintr,.md,.sh,.yaml,.yml,DESCRIPTION,NAMESPACE			-	RClientCodegen	src/test/resources/sourcemap/pets.yaml
+ruby	default	mustache	.gemspec,.gitignore,.md,.rb,.rspec,.sh,.yml,Gemfile,Rakefile			AbstractRubyCodegen	-	src/test/resources/sourcemap/pets.yaml
+ruby	faraday	mustache	.gemspec,.gitignore,.md,.rb,.rspec,.sh,.yml,Gemfile,Rakefile			AbstractRubyCodegen	-	src/test/resources/sourcemap/pets.yaml
+ruby	httpx	mustache	.gemspec,.gitignore,.md,.rb,.rspec,.sh,.yml,Gemfile,Rakefile			AbstractRubyCodegen	-	src/test/resources/sourcemap/pets.yaml
+ruby	typhoeus	mustache	.gemspec,.gitignore,.md,.rb,.rspec,.sh,.yml,Gemfile,Rakefile			AbstractRubyCodegen	-	src/test/resources/sourcemap/pets.yaml
+ruby-nextgen	default	mustache	.gemspec,.gitignore,.md,.rb,.rspec,.yml,Gemfile,LICENSE,Rakefile,rspec,rubocop			AbstractRubyCodegen	-	src/test/resources/sourcemap/pets.yaml
+ruby-on-rails	default	mustache	.erb,.html,.ico,.keep,.md,.png,.rb,.ru,.sh,.txt,.yml,Dockerfile,Gemfile,Rakefile,bundle,rails,rake,setup,update		openapi-yaml	AbstractRubyCodegen	-	src/test/resources/sourcemap/pets.yaml
+ruby-sinatra	default	mustache	.md,.rb,.ru,.yaml,Dockerfile,Gemfile		openapi-yaml	AbstractRubyCodegen	-	src/test/resources/sourcemap/pets.yaml
+rust	default	mustache	.gitignore,.md,.rs,.sh,.toml,.yml			RustClientCodegen	RustClientCodegen	src/test/resources/sourcemap/pets.yaml
+rust	hyper	mustache	.gitignore,.md,.rs,.sh,.toml,.yml			RustClientCodegen	RustClientCodegen	src/test/resources/sourcemap/pets.yaml
+rust	hyper0x	mustache	.gitignore,.md,.rs,.sh,.toml,.yml			RustClientCodegen	RustClientCodegen	src/test/resources/sourcemap/pets.yaml
+rust	reqwest	mustache	.gitignore,.md,.rs,.sh,.toml,.yml			RustClientCodegen	RustClientCodegen	src/test/resources/sourcemap/pets.yaml
+rust	reqwest-trait	mustache	.gitignore,.md,.rs,.sh,.toml,.yml			RustClientCodegen	RustClientCodegen	src/test/resources/sourcemap/pets.yaml
+rust-axum	default	mustache	.gitignore,.md,.rs,.toml		openapi-yaml	RustAxumServerCodegen	-	src/test/resources/sourcemap/pets.yaml
+rust-salvo	default	mustache	.gitignore,.md,.rs,.toml		openapi-yaml	RustSalvoServerCodegen	-	src/test/resources/sourcemap/pets.yaml
+rust-server	default	mustache	.gitignore,.md,.pem,.rs,.toml,.yaml		openapi-yaml	RustServerCodegen	-	src/test/resources/sourcemap/pets.yaml
+rust-server-deprecated	default	mustache	.gitignore,.md,.pem,.rs,.toml,.yaml,config		openapi-yaml	RustServerCodegenDeprecated	-	src/test/resources/sourcemap/pets.yaml
+scala-akka	default	mustache	.conf,.md,.properties,.sbt,.scala,.xml			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-akka-http-server	default	mustache	.conf,.md,.sbt,.scala			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-cask	default	mustache	.conf,.gitignore,.json,.md,.properties,.sbt,.sc,.scala,.yml,Dockerfile	jvm/src/main/resources/openapi.json		AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-finch-deprecated	default	mustache	.conf,.md,.properties,.sbt,.scala,sbt			-	ScalaFinchServerCodegen	src/test/resources/sourcemap/pets.yaml
+scala-gatling	default	mustache	.conf,.gradle,.scala,.xml			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-http4s	default	mustache	.conf,.properties,.sbt,.scala			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-http4s-server	default	mustache	.conf,.properties,.sbt,.scala			ScalaHttp4sServerCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-lagom-server-deprecated	default	mustache	.gitignore,.md,.properties,.sbt,.scala			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-pekko	default	mustache	.conf,.md,.properties,.sbt,.scala,.xml			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-play-server	default	mustache	.conf,.json,.md,.properties,.sbt,.scala,.xml,routes		openapi-json	AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-sttp	default	mustache	.conf,.md,.properties,.sbt,.scala			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-sttp4	default	mustache	.conf,.md,.properties,.sbt,.scala			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scala-sttp4-jsoniter	default	mustache	.conf,.md,.properties,.sbt,.scala			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scalatra	default	mustache	.gitignore,.md,.properties,.sbt,.scala,.xml,sbt			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+scalaz	default	mustache	.properties,.sbt,.scala			AbstractScalaCodegen	-	src/test/resources/sourcemap/pets.yaml
+spring	default	mustache	.java,.md,.properties,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+spring	spring-boot	mustache	.java,.md,.properties,.xml,.yaml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+spring	spring-cloud	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+spring	spring-http-interface	mustache	.java,.md,.xml		openapi-yaml	AbstractJavaCodegen	-	src/test/resources/sourcemap/pets.yaml
+swift-combine	default	mustache	.swift			SwiftCombineClientCodegen	SwiftCombineClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift5	default	mustache	.gitignore,.md,.podspec,.sh,.swift,.swiftformat,.yml,Cartfile			Swift5ClientCodegen	Swift5ClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift5	alamofire	mustache	.gitignore,.md,.podspec,.sh,.swift,.swiftformat,.yml,Cartfile			Swift5ClientCodegen	Swift5ClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift5	urlsession	mustache	.gitignore,.md,.podspec,.sh,.swift,.swiftformat,.yml,Cartfile			Swift5ClientCodegen	Swift5ClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift5	vapor	mustache	.gitignore,.md,.swift,.swiftformat			Swift5ClientCodegen	Swift5ClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift6	default	mustache	.gitignore,.md,.podspec,.sh,.swift,.swiftformat,.yml,Cartfile			Swift6ClientCodegen	Swift6ClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift6	alamofire	mustache	.gitignore,.md,.podspec,.sh,.swift,.swiftformat,.yml,Cartfile			Swift6ClientCodegen	Swift6ClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift6	urlsession	mustache	.gitignore,.md,.podspec,.sh,.swift,.swiftformat,.yml,Cartfile			Swift6ClientCodegen	Swift6ClientCodegen	src/test/resources/sourcemap/pets.yaml
+swift6	vapor	mustache	.gitignore,.md,.swift,.swiftformat			Swift6ClientCodegen	Swift6ClientCodegen	src/test/resources/sourcemap/pets.yaml
+terraform-provider	default	mustache	.gitignore,.go,.md,.mod,.tf,GNUmakefile		openapi-yaml	AbstractGoCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript	default	mustache	.gitattributes,.gitignore,.json,.md,.sh,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-angular	default	mustache	.gitignore,.md,.sh,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-aurelia	default	mustache	.gitignore,.json,.md,.sh,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-axios	default	mustache	.gitignore,.md,.npmignore,.sh,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-fetch	default	mustache	.md,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-inversify	default	mustache	.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-jquery	default	mustache	.sh,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-nestjs	default	mustache	.gitignore,.md,.sh,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-nestjs-server	default	mustache	.gitignore,.json,.md,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-node	default	mustache	.gitignore,.sh,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-playwright	default	mustache	.gitignore,.json,.md,.npmignore,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-redux-query	default	mustache	.gitignore,.json,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+typescript-rxjs	default	mustache	.gitignore,.json,.ts			AbstractTypeScriptClientCodegen	-	src/test/resources/sourcemap/pets.yaml
+wsdl-schema	default	mustache	.wsdl,.xml			-	-	src/test/resources/sourcemap/pets.yaml
+xojo-client	default	mustache	.md,.xojo_code,.xojo_project,.xojo_resources			-	XojoClientCodegen	src/test/resources/sourcemap/pets.yaml
+xojo-client	httpsocket	mustache	.md,.xojo_code,.xojo_project,.xojo_resources			-	XojoClientCodegen	src/test/resources/sourcemap/pets.yaml
+zapier	default	mustache	.js,.json,.md			-	-	src/test/resources/sourcemap/pets.yaml
