@@ -105,6 +105,25 @@ public class HandlebarsEngineAdapter extends AbstractTemplatingEngineAdapter {
         return tmpl.apply(context);
     }
 
+    @Override
+    public String compileTemplateWithTrace(TemplatingExecutor executor, Map<String, Object> bundle,
+                                           String templateFile, Trace trace) throws IOException {
+        String original = compileTemplate(executor, bundle, templateFile);
+        HandlebarsTrace fragments = new HandlebarsTrace(executor);
+        Handlebars engine = buildHandlebars(fragments);
+        fragments.install(engine, trace);
+        try {
+            Context context = Context.newBuilder(bundle).resolver(MapValueResolver.INSTANCE,
+                    JavaBeanValueResolver.INSTANCE, MethodValueResolver.INSTANCE, AccessAwareFieldValueResolver.INSTANCE).build();
+            if (!fragments.publish(original, engine.compile(templateFile).apply(context))) {
+                LOGGER.warn("Discarding inconsistent source spans for {}", templateFile);
+            }
+        } catch (IOException | RuntimeException unsupported) {
+            LOGGER.warn("Could not trace Handlebars template {}", templateFile);
+        }
+        return original;
+    }
+
     /** Constructs and fully configures a {@link Handlebars} engine for the given executor. */
     private Handlebars buildHandlebars(TemplatingExecutor executor) {
         TemplateLoader loader = new AbstractTemplateLoader() {
