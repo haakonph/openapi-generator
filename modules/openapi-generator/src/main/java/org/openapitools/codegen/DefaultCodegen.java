@@ -356,6 +356,7 @@ public class DefaultCodegen implements CodegenConfig {
 
     // make openapi available to all methods
     protected OpenAPI openAPI;
+    protected org.openapitools.codegen.sourcemap.SourceOrigins sourceOrigins;
 
     // A cache to efficiently lookup a Schema instance based on the return value of `toModelName()`.
     private Map<String, Schema> modelNameToSchemaCache;
@@ -909,6 +910,9 @@ public class DefaultCodegen implements CodegenConfig {
                 // if "x-enum-varnames" or "x-enum-descriptions" defined, update varnames
                 updateEnumVarsWithExtensions(enumVars, cm.getVendorExtensions(), cm.dataType);
                 cm.allowableValues.put(ENUM_VARS, enumVars);
+                if (sourceOrigins != null) {
+                    sourceOrigins.enumValues(cm, values, enumVars);
+                }
             }
 
             // update codegen property enum with proper naming convention
@@ -3668,6 +3672,9 @@ public class DefaultCodegen implements CodegenConfig {
             }
         }
 
+        if (sourceOrigins != null) {
+            sourceOrigins.model(name, schema, m);
+        }
         return m;
     }
 
@@ -4241,6 +4248,9 @@ public class DefaultCodegen implements CodegenConfig {
         }
 
         CodegenProperty property = CodegenModelFactory.newInstance(CodegenModelType.PROPERTY);
+        if (sourceOrigins != null) {
+            sourceOrigins.copy(p, property);
+        }
         if (p.equals(trueSchema)) {
             property.setIsBooleanSchemaTrue(true);
         } else if (p.equals(falseSchema)) {
@@ -5020,6 +5030,9 @@ public class DefaultCodegen implements CodegenConfig {
 
         Map<String, Schema> schemas = ModelUtils.getSchemas(this.openAPI);
         CodegenOperation op = CodegenModelFactory.newInstance(CodegenModelType.OPERATION);
+        if (sourceOrigins != null) {
+            sourceOrigins.operation(path, httpMethod, operation, op);
+        }
         Set<String> imports = new HashSet<>();
         if (operation.getExtensions() != null && !operation.getExtensions().isEmpty()) {
             op.vendorExtensions.putAll(operation.getExtensions());
@@ -5392,6 +5405,9 @@ public class DefaultCodegen implements CodegenConfig {
      */
     public CodegenResponse fromResponse(String responseCode, ApiResponse response) {
         CodegenResponse r = CodegenModelFactory.newInstance(CodegenModelType.RESPONSE);
+        if (sourceOrigins != null) {
+            sourceOrigins.copy(response, r);
+        }
 
         if ("default".equals(responseCode) || "defaultResponse".equals(responseCode)) {
             r.code = "0";
@@ -5712,6 +5728,9 @@ public class DefaultCodegen implements CodegenConfig {
         CodegenParameter codegenParameter = CodegenModelFactory.newInstance(CodegenModelType.PARAMETER);
 
         codegenParameter.baseName = parameter.getName();
+        if (sourceOrigins != null) {
+            sourceOrigins.copy(parameter, codegenParameter);
+        }
         codegenParameter.description = escapeText(parameter.getDescription());
         codegenParameter.unescapedDescription = parameter.getDescription();
         if (parameter.getRequired() != null) {
@@ -7271,6 +7290,9 @@ public class DefaultCodegen implements CodegenConfig {
         }
         updateEnumVarsWithExtensions(enumVars, extensions, dataType);
         allowableValues.put(ENUM_VARS, enumVars);
+        if (sourceOrigins != null) {
+            sourceOrigins.enumValues(var, values, enumVars);
+        }
 
         // handle default value for enum, e.g. available => StatusEnum.AVAILABLE
         if (var.defaultValue != null) {
@@ -8576,6 +8598,9 @@ public class DefaultCodegen implements CodegenConfig {
         }
         CodegenParameter codegenParameter = CodegenModelFactory.newInstance(CodegenModelType.PARAMETER);
         codegenParameter.baseName = "UNKNOWN_BASE_NAME";
+        if (sourceOrigins != null) {
+            sourceOrigins.copy(body, codegenParameter);
+        }
         codegenParameter.paramName = "UNKNOWN_PARAM_NAME";
         codegenParameter.description = escapeText(body.getDescription());
         codegenParameter.unescapedDescription = body.getDescription();

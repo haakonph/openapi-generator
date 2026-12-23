@@ -118,6 +118,10 @@ public class DefaultGenerator implements Generator {
         this.opts = opts;
         this.openAPI = opts.getOpenAPI();
         this.config = opts.getConfig();
+        if (config instanceof DefaultCodegen) {
+            ((DefaultCodegen) config).sourceOrigins = opts.getSourceIndex() == null ? null
+                    : new org.openapitools.codegen.sourcemap.SourceOrigins(opts.getSourceIndex(), openAPI);
+        }
 
         List<TemplateDefinition> userFiles = opts.getUserDefinedTemplates();
         if (userFiles != null) {
