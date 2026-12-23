@@ -67,6 +67,16 @@ public interface TemplatingEngineAdapter {
     String compileTemplate(TemplatingExecutor executor, Map<String, Object> bundle,
                            String templateFile) throws IOException;
 
+    /** Reports half-open UTF-16 spans in the returned text. Older engines simply emit no spans. */
+    interface Trace {
+        void expression(Object context, String field, Object owner, int start, int end);
+    }
+
+    default String compileTemplateWithTrace(TemplatingExecutor executor, Map<String, Object> bundle,
+                                            String templateFile, Trace trace) throws IOException {
+        return compileTemplate(executor, bundle, templateFile);
+    }
+
     /**
      * Determines whether the template file with supported extensions exists. This may be on the filesystem,
      * external filesystem, or classpath (implementation is up to TemplatingGenerator).

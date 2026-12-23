@@ -1,0 +1,94 @@
+/*
+ * Copyright 2018 OpenAPI-Generator Contributors (https://openapi-generator.tech)
+ * Copyright 2018 SmartBear Software
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.openapitools.codegen.sourcemap;
+
+import org.openapitools.codegen.CodegenModel;
+import org.openapitools.codegen.api.TemplatingEngineAdapter.Trace;
+import org.openapitools.codegen.sourcemap.SourceIndex.Entry;
+import org.openapitools.codegen.sourcemap.SourceOrigins.Location;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Collect only expressions that resolve to an unambiguous source. */
+public final class SourceSpans implements Trace {
+    public static final class Span {
+        public final int start;
+        public final int end;
+        public final Location location;
+
+        public Span(int start, int end, Location location) {
+            this.start = start;
+            this.end = end;
+            this.location = location;
+        }
+    }
+
+    private final SourceOrigins origins;
+    public final List<Span> spans = new ArrayList<>();
+    private final List<int[]> documents = new ArrayList<>();
+
+    public SourceSpans(SourceOrigins origins) {
+        this.origins = origins;
+    }
+
+    @Override
+    public void expression(Object context, String field, Object owner, int start, int end) {
+        if ("openapi-yaml".equals(field) || "openapi-json".equals(field)) {
+            documents.add(new int[]{start, end});
+            return;
+        }
+        Location location = origins.resolve(context, field, owner instanceof CodegenModel ? (CodegenModel) owner : null);
+        if (location != null) {
+            spans.add(new Span(start, end, location));
+        }
+    }
+
+    public void finish(String text) throws IOException {
+        for (int[] document : documents) {
+            serialized(text.substring(document[0], document[1]), document[0]);
+        }
+    }
+
+    public void serialized(String text, int offset) throws IOException {
+        SourceIndex output = new SourceIndex(Path.of("output"), text);
+        for (Entry item : output.entries().values()) {
+            Entry source = origins.index.get(item.pointer);
+            if (source == null) {
+                continue;
+            }
+            if (item.key >= 0 && source.key >= 0) {
+                int start = item.key;
+                boolean quoted = text.charAt(start) == '"' || text.charAt(start) == '\'';
+                if (quoted) {
+                    start++;
+                }
+                if (text.startsWith(item.name, start) && !item.name.isEmpty()) {
+                    spans.add(new Span(start + offset, start + offset + item.name.length(), new Location(source, true)));
+                }
+            }
+            if (item.scalar != null && item.scalar.equals(source.scalar)
+                    && (item.pointer.endsWith("/operationId") || item.pointer.endsWith("/name")
+                    || item.pointer.endsWith("/$ref"))) {
+                spans.add(new Span(item.value + offset, item.end + offset, new Location(source, false)));
+            }
+        }
+    }
+}
