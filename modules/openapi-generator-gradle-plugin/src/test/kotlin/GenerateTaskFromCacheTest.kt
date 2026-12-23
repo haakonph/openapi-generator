@@ -6,6 +6,7 @@ import org.testng.annotations.DataProvider
 import org.testng.annotations.Test
 import java.io.File
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class GenerateTaskFromCacheTest : TestBase() {
 
@@ -44,6 +45,29 @@ class GenerateTaskFromCacheTest : TestBase() {
     fun `inputSpec - different directory - openApiGenerate task output should come from cache`(gradleVersion: String, format: String) {
         val propertyFormat = PropertyFormat.valueOf(format)
         runCacheabilityTestUsingDifferentDirectories(gradleVersion, inputSpecExtensionContents(propertyFormat))
+    }
+
+    @Test
+    fun `source maps follow a moved spec and remain cacheable in the same layout`() {
+        withProject("""
+            generatorName = "openapi"
+            inputSpec = file(findProperty("specPath") ?: "spec.yaml")
+            outputDir = file("build/client")
+            sourceMap.set(true)
+        """.trimIndent())
+        fun generate(path: String) = build {
+            withProjectDir(projectDir1)
+            withArguments("--build-cache", "clean", "openApiGenerate", "-PspecPath=$path")
+        }.task(":openApiGenerate")?.outcome
+
+        val map = projectDir1.resolve("build/client/openapi.json.map")
+        assertEquals(TaskOutcome.SUCCESS, generate("spec.yaml"))
+        assertTrue(map.readText().contains("../../spec.yaml"))
+
+        projectDir1.resolve("spec.yaml").copyTo(projectDir1.resolve("nested/spec.yaml"))
+        assertEquals(TaskOutcome.SUCCESS, generate("nested/spec.yaml"))
+        assertTrue(map.readText().contains("../../nested/spec.yaml"))
+        assertEquals(TaskOutcome.FROM_CACHE, generate("nested/spec.yaml"))
     }
 
     // templateDir tests
