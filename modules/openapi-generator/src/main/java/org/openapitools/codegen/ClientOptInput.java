@@ -18,6 +18,7 @@
 package org.openapitools.codegen;
 
 import io.swagger.v3.oas.models.OpenAPI;
+import org.openapitools.codegen.sourcemap.SourceIndex;
 import io.swagger.v3.parser.core.models.AuthorizationValue;
 import lombok.Getter;
 import org.openapitools.codegen.api.TemplateDefinition;
@@ -27,6 +28,13 @@ import org.openapitools.codegen.config.GeneratorSettings;
 import java.util.List;
 
 public class ClientOptInput {
+    @Getter private SourceIndex sourceIndex;
+
+    public ClientOptInput sourceIndex(SourceIndex index) {
+        this.sourceIndex = index;
+        return this;
+    }
+
     private CodegenConfig config;
     private GeneratorSettings generatorSettings;
     private OpenAPI openAPI;
