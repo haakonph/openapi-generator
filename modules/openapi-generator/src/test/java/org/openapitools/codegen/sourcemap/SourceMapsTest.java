@@ -120,6 +120,20 @@ public class SourceMapsTest {
     }
 
     @Test
+    public void serializedExamplesAndExtensionsDoNotSupplyIdentifierValues() throws IOException {
+        String text = "info:\n  x-example: {name: PrivateName, operationId: PrivateOperation}\n"
+                + "paths:\n  /pets:\n    get:\n      operationId: listPets\n"
+                + "      parameters: [{name: limit, in: query, example: {name: PrivateExample}}]\n";
+        SourceIndex index = new SourceIndex(spec, text);
+        SourceSpans trace = new SourceSpans(new SourceOrigins(index, new io.swagger.v3.oas.models.OpenAPI()));
+        trace.serialized(text, 0);
+        JsonNode names = MapEncoder.JSON.readTree(new MapEncoder().encode(model, text, trace.spans)).get("names");
+        assertTrue(names.toString().contains("listPets"));
+        assertTrue(names.toString().contains("limit"));
+        assertFalse(names.toString().contains("Private"));
+    }
+
+    @Test
     public void trackExternalPropertyAndRefreshMapAlone() throws IOException {
         Path external = temp.resolve("pet.yaml");
         Files.writeString(external, "type: object\nproperties:\n  pet-id: {type: string}\n");

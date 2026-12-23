@@ -26,9 +26,17 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /** Collect only expressions that resolve to an unambiguous source. */
 public final class SourceSpans implements Trace {
+    // Match structural OpenAPI positions, never name/operationId fields in arbitrary payloads.
+    private static final String PATH_ITEM = "/(?:paths/~1[^/]*|webhooks/[^/]+|components/pathItems/[^/]+)";
+    private static final String OPERATION = PATH_ITEM + "/(?:get|put|post|delete|options|head|patch|trace|query)";
+    private static final Pattern IDENTIFIER = Pattern.compile(
+            OPERATION + "/operationId|(?:" + PATH_ITEM + "|" + OPERATION + ")/parameters/[0-9]+/name"
+                    + "|/(?:components/)?parameters/[^/]+/name|/tags/[0-9]+/name");
+
     public static final class Span {
         public final int start;
         public final int end;
@@ -94,8 +102,7 @@ public final class SourceSpans implements Trace {
                 }
             }
             if (item.scalar != null && item.scalar.equals(source.scalar)
-                    && (item.pointer.endsWith("/operationId") || item.pointer.endsWith("/name")
-                    || item.pointer.endsWith("/$ref"))) {
+                    && (item.pointer.endsWith("/$ref") || IDENTIFIER.matcher(item.pointer).matches())) {
                 spans.add(new Span(item.value + offset, item.end + offset, new Location(source, false)));
             }
         }
