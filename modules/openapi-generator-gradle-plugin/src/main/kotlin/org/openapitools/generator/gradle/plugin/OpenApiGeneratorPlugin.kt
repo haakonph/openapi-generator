@@ -182,6 +182,7 @@ class OpenApiGeneratorPlugin : Plugin<Project> {
                     cleanupOutput.set(generate.cleanupOutput)
                     dryRun.set(generate.dryRun)
                     strictSpec.set(generate.strictSpec)
+                    sourceMap.set(generate.sourceMap)
                     minimalUpdate.set(generate.minimalUpdate)
                     generateRecursiveDependentModels.set(generate.generateRecursiveDependentModels)
                     workerIsolation.set(generate.workerIsolation)

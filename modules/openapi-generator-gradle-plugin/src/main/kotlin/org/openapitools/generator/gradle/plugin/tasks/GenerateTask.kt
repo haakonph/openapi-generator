@@ -83,6 +83,7 @@ interface OpenApiWorkParameters : WorkParameters {
     val skipValidateSpec: Property<Boolean>
     val generateAliasAsModel: Property<Boolean>
     val strictSpec: Property<Boolean>
+    val sourceMap: Property<Boolean>
     val minimalUpdate: Property<Boolean>
     val generateRecursiveDependentModels: Property<Boolean>
     val engine: Property<String>
@@ -201,6 +202,7 @@ abstract class OpenApiWorkAction : WorkAction<OpenApiWorkParameters> {
             params.enablePostProcessFile.orNull?.let { configurator.setEnablePostProcessFile(it) }
             params.skipValidateSpec.orNull?.let { configurator.setValidateSpec(!it) }
             params.strictSpec.orNull?.let { configurator.setStrictSpecBehavior(it) }
+            params.sourceMap.orNull?.let { configurator.setSourceMap(it) }
             params.minimalUpdate.orNull?.let { configurator.setEnableMinimalUpdate(it) }
             params.generateAliasAsModel.orNull?.let { configurator.setGenerateAliasAsModel(it) }
 
@@ -996,6 +998,11 @@ abstract class GenerateTask : DefaultTask() {
     @get:Input
     abstract val minimalUpdate: Property<Boolean>
 
+    /** Write ECMA-426 maps for generated text files. */
+    @get:Optional
+    @get:Input
+    abstract val sourceMap: Property<Boolean>
+
     /**
      * When `true`, recursively generates all models that the selected models depend on,
      * even if those dependent models were not explicitly listed for generation.
@@ -1244,6 +1251,7 @@ abstract class GenerateTask : DefaultTask() {
                 parameters.skipValidateSpec.set(skipValidateSpec)
                 parameters.generateAliasAsModel.set(generateAliasAsModel)
                 parameters.strictSpec.set(strictSpec)
+                parameters.sourceMap.set(sourceMap)
                 parameters.minimalUpdate.set(minimalUpdate)
                 parameters.generateRecursiveDependentModels.set(generateRecursiveDependentModels)
                 parameters.engine.set(engine)

@@ -355,6 +355,10 @@ public class Generate extends OpenApiGeneratorCommand {
     @Option(name = {"--legacy-discriminator-behavior"}, title = "Support legacy logic for evaluating discriminators", description = CodegenConstants.LEGACY_DISCRIMINATOR_BEHAVIOR_DESC)
     private Boolean legacyDiscriminatorBehavior;
 
+    @Option(name = {"--source-map"}, title = "Source maps",
+            description = "Write ECMA-426 .map files for traced output from local specifications.")
+    private Boolean sourceMap;
+
     @Option(name = {"--minimal-update"},
             title = "Minimal update",
             description = "Only write output files that have changed.")
@@ -584,6 +588,9 @@ public class Generate extends OpenApiGeneratorCommand {
             configurator.setGenerateAliasAsModel(generateAliasAsModel);
         }
 
+        if (sourceMap != null) {
+            configurator.setSourceMap(sourceMap);
+        }
         if (minimalUpdate != null) {
             configurator.setEnableMinimalUpdate(minimalUpdate);
         }

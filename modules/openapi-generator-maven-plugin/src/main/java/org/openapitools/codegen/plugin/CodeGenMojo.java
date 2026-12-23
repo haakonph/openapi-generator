@@ -367,6 +367,10 @@ public class CodeGenMojo extends AbstractMojo {
     @Parameter(name = "generateAliasAsModel", property = "openapi.generator.maven.plugin.generateAliasAsModel")
     private Boolean generateAliasAsModel;
 
+    /** Write ECMA-426 source maps for generated text files. */
+    @Parameter(name = "sourceMap", property = "openapi.generator.maven.plugin.sourceMap")
+    private Boolean sourceMap;
+
     /**
      * Only write output files that have changed.
      */
@@ -806,6 +810,9 @@ public class CodeGenMojo extends AbstractMojo {
                 configurator.setGenerateAliasAsModel(generateAliasAsModel);
             }
 
+            if (sourceMap != null) {
+                configurator.setSourceMap(sourceMap);
+            }
             if (minimalUpdate != null) {
                 configurator.setEnableMinimalUpdate(minimalUpdate);
             }
