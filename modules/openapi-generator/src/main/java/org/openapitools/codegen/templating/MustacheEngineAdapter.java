@@ -108,6 +108,17 @@ public class MustacheEngineAdapter implements TemplatingEngineAdapter {
         return out.toString();
     }
 
+    @Override
+    public String compileTemplateWithTrace(TemplatingExecutor executor, Map<String, Object> bundle,
+                                           String templateFile, Trace trace) throws IOException {
+        MustacheTrace writer = new MustacheTrace(compiler, trace);
+        Template template = writer.instrument().withLoader(name -> findTemplate(executor, name))
+                .defaultValue("").compile(executor.getFullTemplateContents(templateFile));
+        Object parent = bundle.get(CodegenConstants.MUSTACHE_PARENT_CONTEXT);
+        template.execute(bundle, parent == null ? new Object() : parent, writer);
+        return writer.toString();
+    }
+
     @SuppressWarnings("java:S108") // catch-all is expected, and is later thrown
     public Reader findTemplate(TemplatingExecutor generator, String name) {
         for (String extension : extensions) {
