@@ -24,6 +24,7 @@ import io.swagger.parser.OpenAPIParser;
 import io.swagger.v3.core.util.Json;
 import io.swagger.v3.core.util.Yaml;
 import io.swagger.v3.oas.models.OpenAPI;
+import org.openapitools.codegen.sourcemap.SourceIndex;
 import io.swagger.v3.parser.core.models.AuthorizationValue;
 import io.swagger.v3.parser.core.models.ParseOptions;
 import io.swagger.v3.parser.core.models.SwaggerParseResult;
@@ -84,6 +85,13 @@ public class CodegenConfigurator {
 
     private String generatorName;
     private String inputSpec;
+    private boolean sourceMap;
+    private transient SourceIndex sourceIndex;
+
+    public CodegenConfigurator setSourceMap(boolean enabled) {
+        this.sourceMap = enabled;
+        return this;
+    }
     private String templatingEngineName;
     private Map<String, String> globalProperties = new HashMap<>();
     private Map<String, String> instantiationTypes = new HashMap<>();
@@ -729,7 +737,26 @@ public class CodegenConfigurator {
         ParseOptions options = new ParseOptions();
         options.setResolve(true);
         options.setResolveResponses(true);
-        SwaggerParseResult result = new OpenAPIParser().readLocation(inputSpec, authorizationValues, options);
+        sourceIndex = null;
+        SwaggerParseResult result;
+        if (sourceMap) {
+            try {
+                java.nio.file.Path path = inputSpec.startsWith("file:")
+                        ? java.nio.file.Path.of(java.net.URI.create(inputSpec)) : java.nio.file.Path.of(inputSpec);
+                if (!java.nio.file.Files.isRegularFile(path)) {
+                    throw new IllegalArgumentException("Source maps require a local spec or a ClientOptInput source index");
+                }
+                String text = java.nio.file.Files.readString(path);
+                sourceIndex = new SourceIndex(path, text);
+                result = sourceIndex.get("/openapi") == null
+                        ? new OpenAPIParser().readLocation(inputSpec, authorizationValues, options)
+                        : new io.swagger.v3.parser.OpenAPIV3Parser().readContents(text, authorizationValues, options, inputSpec);
+            } catch (java.io.IOException e) {
+                throw new IllegalArgumentException("Cannot index OpenAPI source", e);
+            }
+        } else {
+            result = new OpenAPIParser().readLocation(inputSpec, authorizationValues, options);
+        }
 
         // TODO: Move custom validations to a separate type as part of a "Workflow"
         Set<String> validationMessages = new HashSet<>(null != result.getMessages() ? result.getMessages() : new ArrayList<>());
@@ -888,6 +915,6 @@ public class CodegenConfigurator {
                 .generatorSettings(generatorSettings)
                 .userDefinedTemplates(userDefinedTemplates);
 
-        return input.openAPI((OpenAPI) context.getSpecDocument());
+        return input.sourceIndex(sourceIndex).openAPI((OpenAPI) context.getSpecDocument());
     }
 }
