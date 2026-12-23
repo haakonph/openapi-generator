@@ -1064,6 +1064,12 @@ public abstract class AbstractGoCodegen extends DefaultCodegen implements Codege
     }
 
     @Override
+    protected String sourceMapComparisonText(File file, String text) {
+        // gofmt inserts blank comment separators between paragraphs in Go doc comments.
+        return file.getName().endsWith(".go") ? text.replaceAll("(?m)^//(?=\\r?$)", "  ") : text;
+    }
+
+    @Override
     public void postProcessFile(File file, String fileType) {
         super.postProcessFile(file, fileType);
         if (file == null) {

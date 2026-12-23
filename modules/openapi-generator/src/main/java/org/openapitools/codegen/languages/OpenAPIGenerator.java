@@ -104,7 +104,13 @@ public class OpenAPIGenerator extends DefaultCodegen implements CodegenConfig {
 
         try {
             String outputFile = outputFolder + File.separator + outputFileName;
+            if (sourceOrigins != null && (sourceMaps == null || !shouldOverwrite(outputFile))) {
+                return;
+            }
             FileUtils.writeStringToFile(new File(outputFile), jsonOpenAPI, StandardCharsets.UTF_8);
+            if (sourceMaps != null) {
+                sourceMaps.serialized(new File(outputFile), jsonOpenAPI);
+            }
             LOGGER.info("wrote file to {}", outputFile);
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
